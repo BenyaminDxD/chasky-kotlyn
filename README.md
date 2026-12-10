@@ -2,7 +2,7 @@
 
 # 🏃 CHASKI — Guía turística de Puno
 
-**App Android para descubrir destinos, sabores y experiencias del altiplano peruano.**
+**App Android para descubrir rutas, sabores y experiencias del altiplano peruano.**
 
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
@@ -14,7 +14,7 @@
 
 ## 📖 Descripción
 
-**Chaski** (del quechua *chasqui*, el mensajero del Tahuantinsuyo) es una aplicación móvil que funciona como guía turística de la región **Puno, Perú**. El usuario se registra, recibe un destino sugerido, conoce la gastronomía típica del altiplano y arma su propio itinerario de viaje.
+**Chaski** (del quechua *chasqui*, el mensajero del Tahuantinsuyo) es una aplicación móvil que funciona como guía turística de la región **Puno, Perú**. El usuario se registra y llega a una pantalla de inicio que le sugiere un destino turístico y le da acceso rápido a las secciones de la app.
 
 Proyecto desarrollado en la **Escuela Profesional de Ingeniería de Sistemas** de la **Universidad Nacional del Altiplano (UNA Puno)**.
 
@@ -22,32 +22,30 @@ Proyecto desarrollado en la **Escuela Profesional de Ingeniería de Sistemas** d
 
 | Pantalla | Qué hace |
 |---|---|
-| **Bienvenida** | Presenta la app sobre una foto del altiplano, con botones para registrarse o iniciar sesión. |
-| **Registro** | Formulario con nombre, edad, correo (opcional), contraseña y el interruptor "¿Es tu primera visita a Puno?". Solo deja continuar si hay nombre y la contraseña tiene 6 caracteres o más. |
-| **Inicio** | Muestra un destino sugerido al azar sobre una imagen de fondo, con accesos rápidos a las secciones de la app. |
-| **Comida** | Lista de platos típicos de Puno (trucha frita, chairo, pesq'e de quinua, thimpu de carachi, api con pastel, mate de muña, entre otros) con filtros por *Platos*, *Sopas* y *Bebidas*. Con el botón ♥ se guardan los platos para probar. |
-| **Mi viaje** | Itinerario personal: agregar destinos, marcarlos como visitados, ver una barra de progreso del viaje y la lista de comidas marcadas con ♥. |
+| **Bienvenida** | Presenta la app sobre una foto de Llachón con el lema *"Tu guía inteligente por Puno"* y dos opciones: **Registrarse** o **Ya tengo cuenta → Iniciar sesión**. |
+| **Registro** | Formulario con nombre completo, edad, correo electrónico (opcional), contraseña y el interruptor *"¿Es tu primera visita a Puno?"*. El botón **Continuar** solo se activa si hay nombre y la contraseña tiene 6 caracteres o más. |
+| **Inicio** | Sobre una foto de la Isla Taquile muestra un **destino sugerido** elegido al azar y cuatro accesos: *Viajar — Rutas turísticas*, *Puno ciudad — Comer y salir*, *Recomendación rápida* y *Explorar todos los lugares de la región*. |
 
 ### 📍 Destinos incluidos
 
-| Destino | Ubicación |
-|---|---|
-| Isla Taquile | Amantaní, Puno |
-| Islas Flotantes de los Uros | Puno |
-| Catedral de Puno | Puno |
-| Llachón | Capachica, Puno |
+| Destino | Ubicación | Descripción |
+|---|---|---|
+| Isla Taquile | Amantaní, Puno | Isla quechua famosa por su textilería, Patrimonio Cultural Inmaterial UNESCO. |
+| Islas Flotantes de los Uros | Puno | Islas artificiales de totora habitadas por la etnia Uros. |
+| Catedral de Puno | Puno | Catedral de 1757 construida sobre el antiguo sitio ceremonial *Supay Kancha*. |
+| Llachón | Capachica, Puno | Comunidad quechua pionera en turismo vivencial: miradores, kayak y textilería. |
 
-## 🧭 Flujo de navegación
+## 🧭 Navegación
 
 ```mermaid
 flowchart LR
-    A[Bienvenida] --> B[Registro]
-    B --> C[Inicio]
-    C --> D[Comida]
-    D <--> E[Mi viaje]
+    A[Bienvenida] -->|Registrarse / Iniciar sesión| B[Registro]
+    B -->|Continuar| C[Inicio]
 ```
 
-Después del registro, la pantalla de Bienvenida se quita de la pila de navegación, de modo que el botón *Atrás* no vuelve a ella. En Comida y Mi viaje se muestra una barra de navegación inferior.
+- Al pulsar **Continuar** en Registro, la pantalla de Bienvenida se quita de la pila de navegación, de modo que el botón *Atrás* no vuelve a ella.
+- Las rutas se definen como objetos `@Serializable` en `Rutas.kt` (navegación con tipos seguros).
+- `AppNav.kt` incluye una barra de navegación inferior con seis pestañas (*Inicio, Rutas, Explorar, Comida, Mi viaje, Árbol*), que se oculta en Bienvenida, Registro e Inicio.
 
 ## 🛠️ Tecnologías
 
@@ -58,7 +56,6 @@ Después del registro, la pantalla de Bienvenida se quita de la pila de navegaci
 | Navegación | Navigation Compose con rutas tipadas (`kotlinx.serialization`) |
 | Maquetación | ConstraintLayout para Compose (pantalla de Inicio) |
 | Íconos | Material Icons Extended |
-| Estado | `mutableStateListOf` compartido entre Comida y Mi viaje |
 | Compilación | Gradle 9.5 (Kotlin DSL) + Version Catalog (`libs.versions.toml`) |
 
 ## 📂 Estructura del proyecto
@@ -67,14 +64,11 @@ Después del registro, la pantalla de Bienvenida se quita de la pila de navegaci
 app/src/main/
 ├── java/com/example/chaski/
 │   ├── MainActivity.kt      # Punto de entrada: aplica el tema y carga AppNav
-│   ├── AppNav.kt            # NavHost y barra de navegación inferior
-│   ├── Rutas.kt             # Objetos @Serializable que definen cada ruta de navegación
+│   ├── AppNav.kt            # NavHost, pestañas y barra de navegación inferior
+│   ├── Rutas.kt             # Objetos @Serializable que definen cada ruta
 │   ├── Destinos.kt          # Modelo Destino y lista de lugares turísticos
 │   ├── Pantallas.kt         # BienvenidaScreen y RegistroScreen
-│   ├── InicioScreen.kt      # Pantalla principal con el destino sugerido
-│   ├── ComidaScreen.kt      # Gastronomía típica con filtros y favoritos
-│   ├── MiViajeScreen.kt     # Itinerario personal del viajero
-│   ├── ViajeEstado.kt       # Estado compartido entre Comida y Mi viaje
+│   ├── InicioScreen.kt      # Pantalla principal con destino sugerido y accesos rápidos
 │   └── ui/theme/            # Colores, tipografía y tema de la app
 └── res/drawable/            # Fotos de los destinos
 ```
@@ -83,11 +77,11 @@ app/src/main/
 
 | Color | Hex | Uso |
 |---|---|---|
-| ![](https://img.shields.io/badge/-630ED4?style=flat-square&color=630ED4) Primario | `#630ED4` | Títulos, botones principales |
-| ![](https://img.shields.io/badge/-7C3AED?style=flat-square&color=7C3AED) Contenedor primario | `#7C3AED` | Botones, filtros seleccionados, degradados |
-| ![](https://img.shields.io/badge/-FE932C?style=flat-square&color=FE932C) Secundario | `#FE932C` | Recomendaciones y barra de progreso |
-| ![](https://img.shields.io/badge/-FFDCC3?style=flat-square&color=FFDCC3) Secundario claro | `#FFDCC3` | Tarjetas de progreso e íconos de comida |
-| ![](https://img.shields.io/badge/-F8F9FF?style=flat-square&color=F8F9FF) Fondo | `#F8F9FF` | Fondo de las pantallas |
+| ![](https://img.shields.io/badge/-630ED4?style=flat-square&color=630ED4) Primario | `#630ED4` | Título y botón *Continuar* del Registro |
+| ![](https://img.shields.io/badge/-7C3AED?style=flat-square&color=7C3AED) Contenedor primario | `#7C3AED` | Botón *Registrarse*, botón *Viajar* e ícono del logo |
+| ![](https://img.shields.io/badge/-FE932C?style=flat-square&color=FE932C) Secundario | `#FE932C` | Botón *Recomendación rápida* |
+| ![](https://img.shields.io/badge/-FFDCC3?style=flat-square&color=FFDCC3) Secundario claro | `#FFDCC3` | Ícono de ubicación del destino sugerido |
+| ![](https://img.shields.io/badge/-F8F9FF?style=flat-square&color=F8F9FF) Fondo | `#F8F9FF` | Fondo y superficies del tema |
 
 ## 🚀 Cómo ejecutar
 
@@ -103,8 +97,8 @@ app/src/main/
 
 ## 📝 Notas
 
-- Los favoritos y el itinerario se guardan en memoria, así que se reinician al cerrar la app.
-- El registro es local: valida los campos del formulario, pero no envía los datos a ningún servidor.
+- El registro es local: valida los campos del formulario, pero no guarda ni envía los datos a ningún servidor.
+- Las secciones *Rutas, Explorar, Comida, Mi viaje* y *Árbol* ya están definidas en la navegación, pero sus pantallas todavía no están implementadas.
 
 ---
 
