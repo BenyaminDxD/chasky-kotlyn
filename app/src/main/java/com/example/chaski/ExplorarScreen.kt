@@ -138,15 +138,30 @@ fun ExplorarScreen(modifier: Modifier = Modifier) {
 // Contador animado
         ContadorResultados(total)
 
-        // AQUI VA LA LISTA (provisional)
-        Column(
-            modifier = Modifier.padding(horizontal = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            if (seccion == "lugares") {
-                lugares.forEach { Text("• ${it.nombre}") }
-            } else {
-                cultura.forEach { Text("• ${it.nombre}") }
+// Cambio suave entre Lugares y Cultura viva
+        Crossfade(
+            targetState = seccion,
+            label = "seccion"
+        ) { s ->
+            Column(
+                modifier = Modifier.padding(horizontal = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                val vacia = if (s == "lugares") {
+                    lugares.isEmpty()
+                } else {
+                    cultura.isEmpty()
+                }
+
+                if (vacia) {
+                    SinResultadosExplorar(
+                        onQuitarFiltros = { cambiarSeccion(s) }
+                    )
+                } else if (s == "lugares") {
+                    lugares.forEach { TarjetaExplorar(it) }
+                } else {
+                    cultura.forEach { TarjetaCultura(it) }
+                }
             }
         }
     }
@@ -268,3 +283,301 @@ fun ContadorResultados(total: Int) {
         )
     }
 }
+@Composable
+fun ChipSuave(
+    texto: String,
+    fondo: Color,
+    colorTexto: Color,
+    icono: ImageVector? = null
+) {
+    Row(
+        modifier = Modifier
+            .clip(CircleShape)
+            .background(fondo)
+            .padding(horizontal = 10.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (icono != null) {
+            Icon(
+                icono,
+                contentDescription = null,
+                tint = colorTexto,
+                modifier = Modifier.size(14.dp)
+            )
+            Spacer(modifier = Modifier.width(4.dp))
+        }
+
+        Text(
+            texto,
+            color = colorTexto,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Medium
+        )
+    }
+}
+@Composable
+fun InsigniaZona(
+    zona: String,
+    modifier: Modifier = Modifier
+) {
+    Text(
+        zona,
+        fontSize = 12.sp,
+        modifier = modifier
+            .padding(12.dp)
+            .clip(CircleShape)
+            .background(Color.White.copy(alpha = 0.9f))
+            .padding(horizontal = 12.dp, vertical = 4.dp),
+    )
+}
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun TarjetaExplorar(lugar: LugarMotor) {
+
+    var abierta by remember(lugar.clave) {
+        mutableStateOf(false)
+    }
+
+    val giro by animateFloatAsState(
+        if (abierta) 180f else 0f,
+        label = "giro"
+    )
+
+    Card(
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = Color.White
+        ),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = 3.dp
+        ),
+    ) {
+        Column(
+            modifier = Modifier.animateContentSize()
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(
+                        if (lugar.foto != null) 176.dp
+                        else 96.dp
+                    )
+            ) {
+                FotoOGradiente(
+                    lugar.foto,
+                    Modifier.fillMaxSize()
+                )
+
+                InsigniaZona(
+                    lugar.zona,
+                    Modifier.align(Alignment.TopEnd)
+                )
+            }
+
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    lugar.nombre,
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Text(
+                    lugar.descripcion,
+                    fontSize = 13.sp,
+                    color = Color.DarkGray
+                )
+
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    ChipSuave(
+                        "${lugar.precio} · ${lugar.nombreNivel}",
+                        SecondaryFixed,
+                        OnSecondaryContainer,
+                        Icons.Filled.Payments
+                    )
+
+                    lugar.categorias.forEach { c ->
+                        ChipSuave(
+                            CATEGORIAS[c] ?: c,
+                            Color(0xFFEFF4FF),
+                            Color.DarkGray
+                        )
+                    }
+                }
+
+                TextButton(
+                    onClick = { abierta = !abierta }
+                ) {
+                    Text(
+                        if (abierta) "Menos datos" else "Más datos",
+                        color = Primary
+                    )
+
+                    Icon(
+                        Icons.Filled.ExpandMore,
+                        contentDescription = null,
+                        tint = Primary,
+                        modifier = Modifier.rotate(giro)
+                    )
+                }
+
+                if (abierta) {
+                    DatoExplorar("Duración", lugar.duracion)
+                    DatoExplorar("Dificultad", lugar.dificultad)
+                    DatoExplorar("Transporte", lugar.transporte)
+                    DatoExplorar("Consejo", lugar.consejo)
+                }
+
+                BotonGoogleMaps(lugar)
+            }
+        }
+    }
+}
+@Composable
+fun DatoExplorar(
+    etiqueta: String,
+    valor: String
+) {
+    Row {
+        Text(
+            "$etiqueta: ",
+            fontSize = 13.sp,
+            fontWeight = FontWeight.SemiBold
+        )
+
+        Text(
+            valor,
+            fontSize = 13.sp,
+            color = Color.DarkGray
+        )
+    }
+}
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun TarjetaCultura(fiesta: CulturaViva) {
+    Card(
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = Color.White
+        ),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = 3.dp
+        ),
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(96.dp)
+                .background(
+                    Brush.linearGradient(
+                        listOf(Primary, PrimaryContainer)
+                    )
+                ),
+        ) {
+            InsigniaZona(
+                fiesta.zona,
+                Modifier.align(Alignment.TopEnd)
+            )
+        }
+
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                fiesta.nombre,
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold
+            )
+
+            Row(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(PrimaryContainer)
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    Icons.Filled.Event,
+                    contentDescription = null,
+                    tint = OnPrimaryContainer,
+                    modifier = Modifier.size(18.dp)
+                )
+
+                Spacer(modifier = Modifier.width(6.dp))
+
+                Text(
+                    fiesta.fecha,
+                    color = OnPrimaryContainer,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            if (fiesta.descripcion.isNotEmpty()) {
+                Text(
+                    fiesta.descripcion,
+                    fontSize = 13.sp,
+                    color = Color.DarkGray
+                )
+            }
+
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                ChipSuave(
+                    fiesta.subtipo,
+                    Color(0xFFFFDBCF),
+                    Color(0xFF3A0A00)
+                )
+
+                fiesta.categorias.forEach { c ->
+                    ChipSuave(
+                        CATEGORIAS[c] ?: c,
+                        Color(0xFFEFF4FF),
+                        Color.DarkGray
+                    )
+                }
+            }
+        }
+    }
+}
+@Composable
+fun SinResultadosExplorar(
+    onQuitarFiltros: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Icon(
+            Icons.Filled.SearchOff,
+            contentDescription = null,
+            tint = SecondaryContainer,
+            modifier = Modifier.size(40.dp)
+        )
+
+        Text(
+            "No hay lugares con esos filtros. Prueba otra combinación.",
+            color = Color.Gray,
+            textAlign = TextAlign.Center
+        )
+
+        OutlinedButton(
+            onClick = onQuitarFiltros,
+            shape = CircleShape
+        ) {
+            Text("Quitar filtros")
+        }
+    }
+}
+
