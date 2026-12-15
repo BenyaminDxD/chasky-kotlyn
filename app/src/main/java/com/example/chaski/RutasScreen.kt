@@ -156,7 +156,23 @@ fun SeccionIntereses(elegidos: List<String>, onCambiar: (String) -> Unit) {
                 "¿Qué te interesa?", fontSize = 20.sp, fontWeight = FontWeight.Bold,
                 modifier = Modifier.weight(1f)
             )
-            Text("${elegidos.size} elegidos", color = Primary, fontSize = 13.sp)
+            AnimatedContent(
+                targetState = elegidos.size,
+                transitionSpec = {
+                    if (targetState > initialState) {
+                        // sube: el nuevo entra por abajo, el viejo sale por arriba
+                        (slideInVertically { it } + fadeIn()) togetherWith
+                                (slideOutVertically { -it } + fadeOut())
+                    } else {
+                        // baja: al revés
+                        (slideInVertically { -it } + fadeIn()) togetherWith
+                                (slideOutVertically { it } + fadeOut())
+                    }
+                },
+                label = "contador",
+            ) { n ->
+                Text(if (n == 1) "1 elegido" else "$n elegidos", color = Primary, fontSize = 13.sp)
+            }
         }
         // FlowRow: Row que baja de línea cuando no cabe (flex-wrap de la web)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -198,8 +214,8 @@ fun TarjetaHorario(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val fondo = if (seleccionada) PrimaryContainer else Color.White
-    val texto = if (seleccionada) Color.White else Color.Black
+    val fondo by animateColorAsState(if (seleccionada) PrimaryContainer else Color.White, label = "fondo")
+    val texto by animateColorAsState(if (seleccionada) Color.White else Color.Black, label = "texto")
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(12.dp),
@@ -247,22 +263,32 @@ fun OpcionPresupuesto(
     seleccionada: Boolean,
     onClick: () -> Unit,
 ) {
+    val borde by animateColorAsState(if (seleccionada) Primary else Color.Transparent, label = "borde")
     Card(
         shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(2.dp, borde),
         colors = CardDefaults.cardColors(containerColor = Color.White),
         modifier = Modifier
             .fillMaxWidth()
-            // toda la tarjeta se puede tocar, como un radio
-            .selectable(selected = seleccionada, onClick = onClick, role = Role.RadioButton),
+            .selectable(selected = seleccionada, onClick = onClick, role = Role.RadioButton)
+            .animateContentSize(), // si cambia de alto, lo anima
     ) {
         Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            RadioButton(selected = seleccionada, onClick = null) // el clic lo maneja la Card
+            RadioButton(selected = seleccionada, onClick = null)
             Spacer(modifier = Modifier.width(8.dp))
             Icon(icono, contentDescription = null, tint = Primary)
             Spacer(modifier = Modifier.width(12.dp))
             Column {
                 Text(titulo, fontWeight = FontWeight.SemiBold)
                 Text(detalle, fontSize = 12.sp, color = Color.Gray)
+                if (seleccionada) {
+                    Text(
+                        // esta línea solo existe en la elegida
+                        "✓ Filtraremos tus lugares con este presupuesto",
+                        fontSize = 12.sp, color = Primary,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
             }
         }
     }
@@ -297,10 +323,15 @@ fun FilaTransporte(activo: Boolean, onCambiar: (Boolean) -> Unit) {
 }
 @Composable
 fun MensajeError(error: String?) {
-    if (error != null) {
+    AnimatedVisibility(
+        visible = error != null,
+        enter = expandVertically() + fadeIn(),
+        exit = fadeOut() + shrinkVertically(),
+    ) {
         Surface(color = MaterialTheme.colorScheme.errorContainer, shape = RoundedCornerShape(12.dp)) {
             Text(
-                error, color = MaterialTheme.colorScheme.onErrorContainer,
+                error.orEmpty(), // orEmpty: si es null, texto vacío (mientras se va)
+                color = MaterialTheme.colorScheme.onErrorContainer,
                 modifier = Modifier.fillMaxWidth().padding(12.dp)
             )
         }
@@ -309,14 +340,24 @@ fun MensajeError(error: String?) {
 
 @Composable
 fun BotonRecomendacion(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val interaccion = remember { MutableInteractionSource() }
+    val presionado by interaccion.collectIsPressedAsState()
+    val escala by animateFloatAsState(if (presionado) 0.95f else 1f, label = "presion")
+    val giro by rememberInfiniteTransition(label = "giro").animateFloat(
+        initialValue = 0f,
+        targetValue = 360f,
+        animationSpec = infiniteRepeatable(tween(4000, easing = LinearEasing)),
+        label = "angulo",
+    )
     Button(
         onClick = onClick,
+        interactionSource = interaccion,
         shape = CircleShape,
         colors = ButtonDefaults.buttonColors(containerColor = Primary),
-        modifier = modifier.fillMaxWidth().height(52.dp),
+        modifier = modifier.fillMaxWidth().height(52.dp).scale(escala),
     ) {
         Text("Ver recomendación", fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.width(8.dp))
-        Icon(Icons.Filled.AutoAwesome, contentDescription = null)
+        Icon(Icons.Filled.AutoAwesome, contentDescription = null, modifier = Modifier.rotate(giro))
     }
 }

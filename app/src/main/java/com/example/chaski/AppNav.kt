@@ -94,6 +94,7 @@ fun AppNav() {
                 ResultadoScreen(
                     hechos = ruta.hechos,
                     onCambiarPreferencias = { navController.popBackStack() },
+                    onNuevaConsulta = { irA(Inicio) }, // "Nueva consulta" vuelve a Inicio
                     modifier = Modifier.padding(padding)
                 )
             }
