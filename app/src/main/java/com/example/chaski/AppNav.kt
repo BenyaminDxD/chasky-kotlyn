@@ -89,12 +89,23 @@ fun AppNav() {
                     modifier = Modifier.padding(padding)
                 )
             }
+
             composable1<Resultado> { entrada ->
-                val ruta = entrada.toRoute<Resultado>() // recupera Resultado con sus datos
+                val ruta = entrada.toRoute<Resultado>()
+
                 ResultadoScreen(
                     hechos = ruta.hechos,
-                    onCambiarPreferencias = { navController.popBackStack() },
-                    onNuevaConsulta = { irA(Inicio) }, // "Nueva consulta" vuelve a Inicio
+                    onCambiarPreferencias = {
+                        navController.popBackStack()
+                    },
+                    onNuevaConsulta = { irA(Inicio) },
+                    modifier = Modifier.padding(padding)
+                )
+            }
+
+            // Nueva pantalla Explorar
+            composable1<Explorar> {
+                ExplorarScreen(
                     modifier = Modifier.padding(padding)
                 )
             }
