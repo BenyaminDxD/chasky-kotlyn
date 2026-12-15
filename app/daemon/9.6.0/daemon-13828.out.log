@@ -1,0 +1,227 @@
+2026-12-14T22:25:21.824-0500 [DEBUG] [org.gradle.launcher.daemon.bootstrap.DaemonMain] Assuming the daemon was started with following jvm opts: [-Xmx2048m, -Dfile.encoding=UTF-8, -Duser.country=PE, -Duser.language=es, -Duser.variant]
+2026-12-14T22:25:22.237-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface WAN Miniport (IP)-WFP Native MAC Layer LightWeight Filter-0000
+2026-12-14T22:25:22.239-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.250-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface WAN Miniport (IP)-QoS Packet Scheduler-0000
+2026-12-14T22:25:22.252-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.252-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface WAN Miniport (IPv6)-WFP Native MAC Layer LightWeight Filter-0000
+2026-12-14T22:25:22.253-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.253-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface WAN Miniport (IPv6)-QoS Packet Scheduler-0000
+2026-12-14T22:25:22.254-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.255-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface WAN Miniport (Network Monitor)-WFP Native MAC Layer LightWeight Filter-0000
+2026-12-14T22:25:22.256-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.256-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface WAN Miniport (Network Monitor)-QoS Packet Scheduler-0000
+2026-12-14T22:25:22.259-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.259-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Microsoft Kernel Debug Network Adapter
+2026-12-14T22:25:22.260-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.260-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface WAN Miniport (IP)
+2026-12-14T22:25:22.261-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.262-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface WAN Miniport (IPv6)
+2026-12-14T22:25:22.263-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.264-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface WAN Miniport (Network Monitor)
+2026-12-14T22:25:22.264-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.265-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface WAN Miniport (PPPOE)
+2026-12-14T22:25:22.265-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.265-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Software Loopback Interface 1
+2026-12-14T22:25:22.266-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? true
+2026-12-14T22:25:22.266-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding loopback address /0:0:0:0:0:0:0:1
+2026-12-14T22:25:22.268-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding loopback address /127.0.0.1
+2026-12-14T22:25:22.269-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Realtek RTL8821CE 802.11ac PCIe Adapter-WFP Native MAC Layer LightWeight Filter-0000
+2026-12-14T22:25:22.275-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.276-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Realtek RTL8821CE 802.11ac PCIe Adapter-Virtual WiFi Filter Driver-0000
+2026-12-14T22:25:22.277-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.277-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Realtek RTL8821CE 802.11ac PCIe Adapter-Native WiFi Filter Driver-0000
+2026-12-14T22:25:22.280-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.281-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Realtek RTL8821CE 802.11ac PCIe Adapter-QoS Packet Scheduler-0000
+2026-12-14T22:25:22.287-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.287-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Realtek RTL8821CE 802.11ac PCIe Adapter-WFP 802.3 MAC Layer LightWeight Filter-0000
+2026-12-14T22:25:22.288-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.288-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Microsoft Wi-Fi Direct Virtual Adapter-WFP Native MAC Layer LightWeight Filter-0000
+2026-12-14T22:25:22.291-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.292-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Microsoft Wi-Fi Direct Virtual Adapter-Native WiFi Filter Driver-0000
+2026-12-14T22:25:22.292-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.293-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Microsoft Wi-Fi Direct Virtual Adapter-QoS Packet Scheduler-0000
+2026-12-14T22:25:22.298-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.298-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Microsoft Wi-Fi Direct Virtual Adapter-WFP 802.3 MAC Layer LightWeight Filter-0000
+2026-12-14T22:25:22.299-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.300-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Microsoft Wi-Fi Direct Virtual Adapter #2-WFP Native MAC Layer LightWeight Filter-0000
+2026-12-14T22:25:22.302-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.303-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Microsoft Wi-Fi Direct Virtual Adapter #2-Native WiFi Filter Driver-0000
+2026-12-14T22:25:22.308-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.309-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Microsoft Wi-Fi Direct Virtual Adapter #2-QoS Packet Scheduler-0000
+2026-12-14T22:25:22.309-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.310-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Microsoft Wi-Fi Direct Virtual Adapter #2-WFP 802.3 MAC Layer LightWeight Filter-0000
+2026-12-14T22:25:22.311-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.311-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Realtek RTL8821CE 802.11ac PCIe Adapter
+2026-12-14T22:25:22.312-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.313-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding remote address /fe80:0:0:0:85a7:3f51:50be:a05c%wireless_32768
+2026-12-14T22:25:22.314-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding remote address /2803:44e0:2000:5c8:d042:346f:f6c9:6425
+2026-12-14T22:25:22.315-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding remote address /2803:44e0:2000:5c8:b99f:fce6:9581:90b6
+2026-12-14T22:25:22.316-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding remote address /192.168.1.6
+2026-12-14T22:25:22.322-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Microsoft Wi-Fi Direct Virtual Adapter
+2026-12-14T22:25:22.325-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.326-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding remote address /fe80:0:0:0:860f:7b98:681f:951c%wireless_32769
+2026-12-14T22:25:22.326-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Microsoft Wi-Fi Direct Virtual Adapter #2
+2026-12-14T22:25:22.328-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.329-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding remote address /fe80:0:0:0:4883:5638:286e:7c0b%wireless_32770
+2026-12-14T22:25:22.330-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Microsoft Teredo Tunneling Adapter
+2026-12-14T22:25:22.331-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.332-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding remote address /fe80:0:0:0:242d:6c7:d240:9e27%tunnel_32512
+2026-12-14T22:25:22.333-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding remote address /2001:0:14c9:cd04:242d:6c7:d240:9e27
+2026-12-14T22:25:22.333-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Microsoft IP-HTTPS Platform Adapter
+2026-12-14T22:25:22.334-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.334-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface Microsoft 6to4 Adapter
+2026-12-14T22:25:22.334-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.335-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface WAN Miniport (SSTP)
+2026-12-14T22:25:22.335-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.335-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface WAN Miniport (IKEv2)
+2026-12-14T22:25:22.336-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.336-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface WAN Miniport (L2TP)
+2026-12-14T22:25:22.338-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.340-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Adding IP addresses for network interface WAN Miniport (PPTP)
+2026-12-14T22:25:22.341-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.InetAddresses] Is this a loopback interface? false
+2026-12-14T22:25:22.447-0500 [INFO] [org.gradle.launcher.daemon.server.Daemon] start() called on daemon - DefaultDaemonContext[uid=f9aecb6c-489c-45c7-a2c6-d6894ef52a2a,javaHome=C:\Program Files\Java\jdk-21.0.11,javaVersion=21,javaVendor=Oracle Corporation,daemonRegistryDir=D:\trabajo de aceituno\chasky-kotlyn-main\chasky-kotlyn-main\app\daemon,pid=13828,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-Xmx2048m,-Dfile.encoding=UTF-8,-Duser.country=PE,-Duser.language=es,-Duser.variant]
+2026-12-14T22:25:22.595-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.TcpIncomingConnector] Listening on [a3f551f6-83c7-4142-98d4-55a92ad11f45 port:63752, addresses:[localhost/127.0.0.1]].
+2026-12-14T22:25:22.651-0500 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] Daemon starting at: Mon Dec 14 22:25:22 PET 2026, with address: [a3f551f6-83c7-4142-98d4-55a92ad11f45 port:63752, addresses:[localhost/127.0.0.1]]
+2026-12-14T22:25:22.652-0500 [INFO] [org.gradle.launcher.daemon.server.DaemonRegistryUpdater] Advertising the daemon address to the clients: [a3f551f6-83c7-4142-98d4-55a92ad11f45 port:63752, addresses:[localhost/127.0.0.1]]
+2026-12-14T22:25:22.652-0500 [DEBUG] [org.gradle.launcher.daemon.server.DaemonRegistryUpdater] Advertised daemon context: DefaultDaemonContext[uid=f9aecb6c-489c-45c7-a2c6-d6894ef52a2a,javaHome=C:\Program Files\Java\jdk-21.0.11,javaVersion=21,javaVendor=Oracle Corporation,daemonRegistryDir=D:\trabajo de aceituno\chasky-kotlyn-main\chasky-kotlyn-main\app\daemon,pid=13828,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-Xmx2048m,-Dfile.encoding=UTF-8,-Duser.country=PE,-Duser.language=es,-Duser.variant]
+2026-12-14T22:25:22.654-0500 [DEBUG] [org.gradle.launcher.daemon.registry.PersistentDaemonRegistry] Storing daemon address: [a3f551f6-83c7-4142-98d4-55a92ad11f45 port:63752, addresses:[localhost/127.0.0.1]], context: DefaultDaemonContext[uid=f9aecb6c-489c-45c7-a2c6-d6894ef52a2a,javaHome=C:\Program Files\Java\jdk-21.0.11,javaVersion=21,javaVendor=Oracle Corporation,daemonRegistryDir=D:\trabajo de aceituno\chasky-kotlyn-main\chasky-kotlyn-main\app\daemon,pid=13828,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-Xmx2048m,-Dfile.encoding=UTF-8,-Duser.country=PE,-Duser.language=es,-Duser.variant]
+2026-12-14T22:25:22.676-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on daemon addresses registry.
+2026-12-14T22:25:22.685-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-12-14T22:25:22.695-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-12-14T22:25:22.697-0500 [LIFECYCLE] [org.gradle.launcher.daemon.server.Daemon] Daemon server started.
+2026-12-14T22:25:22.701-0500 [DEBUG] [org.gradle.launcher.daemon.bootstrap.DaemonStartupCommunication] Completed writing the daemon greeting. Closing streams...
+2026-12-14T22:25:22.723-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.TcpIncomingConnector] Accepted connection from /127.0.0.1:63753 to /127.0.0.1:63752.
+2026-12-14T22:25:22.725-0500 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] stopOnExpiration() called on daemon
+2026-12-14T22:25:22.729-0500 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] awaitExpiration() called on daemon
+2026-12-14T22:25:22.730-0500 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] daemon is running. Sleeping until state changes.
+2026-12-14T22:25:22.899-0500 [DEBUG] [org.gradle.launcher.daemon.server.SynchronizedDispatchConnection] thread 31: received class org.gradle.launcher.daemon.protocol.Build
+2026-12-14T22:25:22.900-0500 [DEBUG] [org.gradle.launcher.daemon.server.DefaultDaemonConnection] thread 31: Received non-IO message from client: Build{id=6884ca2e-0eb5-4f4e-b5e0-bfcfbb834a5f, currentDir=D:\trabajo de aceituno\chasky-kotlyn-main\chasky-kotlyn-main}
+2026-12-14T22:25:22.900-0500 [INFO] [org.gradle.launcher.daemon.server.DefaultIncomingConnectionHandler] Received command: Build{id=6884ca2e-0eb5-4f4e-b5e0-bfcfbb834a5f, currentDir=D:\trabajo de aceituno\chasky-kotlyn-main\chasky-kotlyn-main}.
+2026-12-14T22:25:22.901-0500 [DEBUG] [org.gradle.launcher.daemon.server.DefaultIncomingConnectionHandler] Starting executing command: Build{id=6884ca2e-0eb5-4f4e-b5e0-bfcfbb834a5f, currentDir=D:\trabajo de aceituno\chasky-kotlyn-main\chasky-kotlyn-main} with connection: socket connection from /127.0.0.1:63752 to /127.0.0.1:63753.
+2026-12-14T22:25:22.932-0500 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] Command execution: started DaemonCommandExecution[command = Build{id=6884ca2e-0eb5-4f4e-b5e0-bfcfbb834a5f, currentDir=D:\trabajo de aceituno\chasky-kotlyn-main\chasky-kotlyn-main}, connection = DefaultDaemonConnection: socket connection from /127.0.0.1:63752 to /127.0.0.1:63753] after 0.005416666666666667 minutes of idle
+2026-12-14T22:25:22.932-0500 [INFO] [org.gradle.launcher.daemon.server.DaemonRegistryUpdater] Marking the daemon as busy, address: [a3f551f6-83c7-4142-98d4-55a92ad11f45 port:63752, addresses:[localhost/127.0.0.1]]
+2026-12-14T22:25:22.933-0500 [DEBUG] [org.gradle.launcher.daemon.registry.PersistentDaemonRegistry] Marking busy by address: [a3f551f6-83c7-4142-98d4-55a92ad11f45 port:63752, addresses:[localhost/127.0.0.1]]
+2026-12-14T22:25:22.943-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on daemon addresses registry.
+2026-12-14T22:25:22.945-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-12-14T22:25:22.948-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-12-14T22:25:22.949-0500 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] resetting idle timer
+2026-12-14T22:25:22.950-0500 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] daemon is running. Sleeping until state changes.
+2026-12-14T22:25:22.952-0500 [INFO] [org.gradle.launcher.daemon.server.exec.StartBuildOrRespondWithBusy] Daemon is about to start building Build{id=6884ca2e-0eb5-4f4e-b5e0-bfcfbb834a5f, currentDir=D:\trabajo de aceituno\chasky-kotlyn-main\chasky-kotlyn-main}. Dispatching build started information...
+2026-12-14T22:25:22.953-0500 [DEBUG] [org.gradle.launcher.daemon.server.SynchronizedDispatchConnection] thread 33: dispatching org.gradle.launcher.daemon.protocol.BuildStarted@3769338c
+2026-12-14T22:25:22.959-0500 [DEBUG] [org.gradle.launcher.daemon.server.exec.LogToClient] About to start relaying all logs to the client via the connection.
+2026-12-14T22:25:22.960-0500 [INFO] [org.gradle.launcher.daemon.server.exec.LogToClient] The client will now receive all logging from the daemon (pid: 13828). The daemon log file: D:\trabajo de aceituno\chasky-kotlyn-main\chasky-kotlyn-main\app\daemon\9.6.0\daemon-13828.out.log
+2026-12-14T22:25:22.963-0500 [DEBUG] [org.gradle.launcher.daemon.server.exec.ApplyClientEnvironmentVariables] Configuring env variables: [USERDOMAIN_ROAMINGPROFILE, EFC_5180_1262719628, LOCALAPPDATA, PROCESSOR_LEVEL, USERDOMAIN, LOGONSERVER, FPS_BROWSER_APP_PROFILE_STRING, SESSIONNAME, ALLUSERSPROFILE, EFC_5180_4126798990, PROCESSOR_ARCHITECTURE, PSModulePath, SystemDrive, EFC_5180_2283032206, OneDrive, APPDATA, USERNAME, ProgramFiles(x86), CommonProgramFiles, Path, FPS_BROWSER_USER_PROFILE_STRING, EFC_5180_1592913036, PATHEXT, EFC_5180_3789132940, DriverData, OS, OneDriveConsumer, COMPUTERNAME, PROCESSOR_REVISION, CommonProgramW6432, ComSpec, ProgramData, ProgramW6432, TEMP, HOMEPATH, =D:, SystemRoot, PROCESSOR_IDENTIFIER, HOMEDRIVE, USERPROFILE, EFC_5180_2946480783, TMP, CommonProgramFiles(x86), ProgramFiles, PUBLIC, windir, NUMBER_OF_PROCESSORS, =::]
+2026-12-14T22:25:22.977-0500 [INFO] [org.gradle.launcher.daemon.server.exec.LogAndCheckHealth] Starting build in new daemon [memory: 2 GiB]
+2026-12-14T22:25:22.988-0500 [DEBUG] [org.gradle.launcher.daemon.server.exec.ExecuteBuild] The daemon has started executing the build.
+2026-12-14T22:25:22.989-0500 [DEBUG] [org.gradle.launcher.daemon.server.exec.ExecuteBuild] Executing build with daemon context: DefaultDaemonContext[uid=f9aecb6c-489c-45c7-a2c6-d6894ef52a2a,javaHome=C:\Program Files\Java\jdk-21.0.11,javaVersion=21,javaVendor=Oracle Corporation,daemonRegistryDir=D:\trabajo de aceituno\chasky-kotlyn-main\chasky-kotlyn-main\app\daemon,pid=13828,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-Xmx2048m,-Dfile.encoding=UTF-8,-Duser.country=PE,-Duser.language=es,-Duser.variant]
+Calculating task graph as no cached configuration is available for tasks: :app:assembleDebug
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+BUILD SUCCESSFUL in 8m 19s
+36 actionable tasks: 36 executed
+Configuration cache entry stored.
+2026-12-14T22:33:37.620-0500 [DEBUG] [org.gradle.launcher.daemon.server.exec.ExecuteBuild] The daemon has finished executing the build.
+2026-12-14T22:33:37.631-0500 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] daemon is running. Sleeping until state changes.
+2026-12-14T22:33:37.632-0500 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] Command execution: finished waiting for DaemonCommandExecution[command = Build{id=6884ca2e-0eb5-4f4e-b5e0-bfcfbb834a5f, currentDir=D:\trabajo de aceituno\chasky-kotlyn-main\chasky-kotlyn-main}, connection = DefaultDaemonConnection: socket connection from /127.0.0.1:63752 to /127.0.0.1:63753]. Result org.gradle.launcher.daemon.server.DaemonStateCoordinator@4529d3a2 with state Busy
+2026-12-14T22:33:37.634-0500 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] Command execution: completed DaemonCommandExecution[command = Build{id=6884ca2e-0eb5-4f4e-b5e0-bfcfbb834a5f, currentDir=D:\trabajo de aceituno\chasky-kotlyn-main\chasky-kotlyn-main}, connection = DefaultDaemonConnection: socket connection from /127.0.0.1:63752 to /127.0.0.1:63753]
+2026-12-14T22:33:37.636-0500 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] resetting idle timer
+2026-12-14T22:33:37.636-0500 [INFO] [org.gradle.launcher.daemon.server.DaemonRegistryUpdater] Marking the daemon as idle, address: [a3f551f6-83c7-4142-98d4-55a92ad11f45 port:63752, addresses:[localhost/127.0.0.1]]
+2026-12-14T22:33:37.637-0500 [DEBUG] [org.gradle.launcher.daemon.registry.PersistentDaemonRegistry] Marking busy by address: [a3f551f6-83c7-4142-98d4-55a92ad11f45 port:63752, addresses:[localhost/127.0.0.1]]
+2026-12-14T22:33:37.649-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on daemon addresses registry.
+2026-12-14T22:33:37.653-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-12-14T22:33:37.657-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-12-14T22:33:37.657-0500 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] daemon is running. Sleeping until state changes.
+2026-12-14T22:33:37.658-0500 [DEBUG] [org.gradle.launcher.daemon.server.exec.ReturnResult] Daemon is dispatching the build result: Success[value=org.gradle.launcher.exec.BuildActionResult@459e6d6a]
+2026-12-14T22:33:37.658-0500 [DEBUG] [org.gradle.launcher.daemon.server.SynchronizedDispatchConnection] thread 30: dispatching Success[value=org.gradle.launcher.exec.BuildActionResult@459e6d6a]
+2026-12-14T22:33:37.668-0500 [DEBUG] [org.gradle.launcher.daemon.server.exec.CleanUpVirtualFileSystemAfterBuild] Cleaning virtual file system after build finished
+2026-12-14T22:33:37.670-0500 [DEBUG] [org.gradle.launcher.daemon.server.DefaultIncomingConnectionHandler] Finishing executing command: Build{id=6884ca2e-0eb5-4f4e-b5e0-bfcfbb834a5f, currentDir=D:\trabajo de aceituno\chasky-kotlyn-main\chasky-kotlyn-main}
+2026-12-14T22:33:37.679-0500 [DEBUG] [org.gradle.launcher.daemon.server.SynchronizedDispatchConnection] thread 31: received class org.gradle.launcher.daemon.protocol.CloseInput
+2026-12-14T22:33:37.679-0500 [DEBUG] [org.gradle.launcher.daemon.server.DefaultDaemonConnection] thread 31: Received IO message from client: org.gradle.launcher.daemon.protocol.CloseInput@39437b5
+2026-12-14T22:33:37.680-0500 [DEBUG] [org.gradle.launcher.daemon.server.SynchronizedDispatchConnection] thread 31: received class org.gradle.launcher.daemon.protocol.Finished
+2026-12-14T22:33:37.680-0500 [DEBUG] [org.gradle.launcher.daemon.server.DefaultDaemonConnection] thread 31: Received non-IO message from client: org.gradle.launcher.daemon.protocol.Finished@734377e6
+2026-12-14T22:33:37.680-0500 [DEBUG] [org.gradle.launcher.daemon.server.DefaultIncomingConnectionHandler] Received finished message: org.gradle.launcher.daemon.protocol.Finished@734377e6
+2026-12-14T22:33:37.682-0500 [DEBUG] [org.gradle.launcher.daemon.server.SynchronizedDispatchConnection] thread 30: stopping connection
+2026-12-14T22:33:37.684-0500 [DEBUG] [org.gradle.internal.remote.internal.inet.SocketConnection] Discarding EOFException: java.io.EOFException
+2026-12-14T22:33:37.684-0500 [DEBUG] [org.gradle.launcher.daemon.server.SynchronizedDispatchConnection] thread 31: received null
+2026-12-14T22:33:37.684-0500 [DEBUG] [org.gradle.launcher.daemon.server.DefaultDaemonConnection] thread 31: Received end-of-input from client.
+2026-12-14T22:33:37.697-0500 [DEBUG] [org.gradle.launcher.daemon.server.SynchronizedDispatchConnection] thread 30: stopping connection
+2026-12-14T22:33:40.385-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 790765568 physical memory requested, 638861312 free
+2026-12-14T22:33:40.386-0500 [DEBUG] [org.gradle.workers.internal.WorkerDaemonExpiration] Will attempt to release 754 of memory
+2026-12-14T22:33:40.386-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 790765568 physical memory requested, 0 released, 638861312 free
+2026-12-14T22:33:40.386-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 1864507392 virtual memory requested, 1462026240 free
+2026-12-14T22:33:40.386-0500 [DEBUG] [org.gradle.workers.internal.WorkerDaemonExpiration] Will attempt to release 1778 of memory
+2026-12-14T22:33:40.386-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 1864507392 virtual memory requested, 0 released, 1462026240 free
+2026-12-14T22:33:42.730-0500 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] Starting periodic daemon health check.
+2026-12-14T22:33:42.734-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire shared lock on daemon addresses registry.
+2026-12-14T22:33:42.735-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-12-14T22:33:42.736-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-12-14T22:33:42.746-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire shared lock on daemon addresses registry.
+2026-12-14T22:33:42.746-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-12-14T22:33:42.747-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-12-14T22:33:42.749-0500 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] Finished periodic daemon health check.
+2026-12-14T22:33:45.385-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 790765568 physical memory requested, 516145152 free
+2026-12-14T22:33:45.385-0500 [DEBUG] [org.gradle.workers.internal.WorkerDaemonExpiration] Will attempt to release 754 of memory
+2026-12-14T22:33:45.385-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 790765568 physical memory requested, 0 released, 516145152 free
+2026-12-14T22:33:45.385-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 1864507392 virtual memory requested, 1441267712 free
+2026-12-14T22:33:45.385-0500 [DEBUG] [org.gradle.workers.internal.WorkerDaemonExpiration] Will attempt to release 1778 of memory
+2026-12-14T22:33:45.386-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 1864507392 virtual memory requested, 0 released, 1441267712 free
+2026-12-14T22:33:51.359-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 790765568 physical memory requested, 550629376 free
+2026-12-14T22:33:51.360-0500 [DEBUG] [org.gradle.workers.internal.WorkerDaemonExpiration] Will attempt to release 754 of memory
+2026-12-14T22:33:51.360-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 790765568 physical memory requested, 0 released, 550629376 free
+2026-12-14T22:33:51.360-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 1864507392 virtual memory requested, 1276129280 free
+2026-12-14T22:33:51.360-0500 [DEBUG] [org.gradle.workers.internal.WorkerDaemonExpiration] Will attempt to release 1778 of memory
+2026-12-14T22:33:51.376-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 1864507392 virtual memory requested, 0 released, 1276129280 free
+2026-12-14T22:33:52.730-0500 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] Starting periodic daemon health check.
+2026-12-14T22:33:52.731-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire shared lock on daemon addresses registry.
+2026-12-14T22:33:52.732-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-12-14T22:33:52.733-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-12-14T22:33:52.735-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire shared lock on daemon addresses registry.
+2026-12-14T22:33:52.735-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-12-14T22:33:52.737-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-12-14T22:33:52.752-0500 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] Finished periodic daemon health check.
+2026-12-14T22:33:55.384-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 790765568 physical memory requested, 738111488 free
+2026-12-14T22:33:55.384-0500 [DEBUG] [org.gradle.workers.internal.WorkerDaemonExpiration] Will attempt to release 754 of memory
+2026-12-14T22:33:55.384-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 790765568 physical memory requested, 0 released, 738111488 free
+2026-12-14T22:33:55.385-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 1864507392 virtual memory requested, 1406320640 free
+2026-12-14T22:33:55.385-0500 [DEBUG] [org.gradle.workers.internal.WorkerDaemonExpiration] Will attempt to release 1778 of memory
+2026-12-14T22:33:55.385-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 1864507392 virtual memory requested, 0 released, 1406320640 free
+2026-12-14T22:34:00.385-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 790765568 physical memory requested, 591732736 free
+2026-12-14T22:34:00.461-0500 [DEBUG] [org.gradle.workers.internal.WorkerDaemonExpiration] Will attempt to release 754 of memory
+2026-12-14T22:34:00.463-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 790765568 physical memory requested, 0 released, 591732736 free
+2026-12-14T22:34:00.464-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 1864507392 virtual memory requested, 1285484544 free
+2026-12-14T22:34:00.469-0500 [DEBUG] [org.gradle.workers.internal.WorkerDaemonExpiration] Will attempt to release 1778 of memory
+2026-12-14T22:34:00.469-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 1864507392 virtual memory requested, 0 released, 1285484544 free
+2026-12-14T22:34:02.760-0500 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] Starting periodic daemon health check.
+2026-12-14T22:34:02.773-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire shared lock on daemon addresses registry.
+2026-12-14T22:34:02.830-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-12-14T22:34:02.858-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-12-14T22:34:02.860-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire shared lock on daemon addresses registry.
+2026-12-14T22:34:02.860-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-12-14T22:34:02.860-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-12-14T22:34:02.861-0500 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] Finished periodic daemon health check.
+2026-12-14T22:34:05.399-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 790765568 physical memory requested, 483172352 free
+2026-12-14T22:34:05.399-0500 [DEBUG] [org.gradle.workers.internal.WorkerDaemonExpiration] Will attempt to release 754 of memory
+2026-12-14T22:34:05.400-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 790765568 physical memory requested, 0 released, 483172352 free
+2026-12-14T22:34:05.400-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 1864507392 virtual memory requested, 1176330240 free
+2026-12-14T22:34:05.400-0500 [DEBUG] [org.gradle.workers.internal.WorkerDaemonExpiration] Will attempt to release 1778 of memory
+2026-12-14T22:34:05.400-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 1864507392 virtual memory requested, 0 released, 1176330240 free
+2026-12-14T22:34:10.395-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 790765568 physical memory requested, 498118656 free
+2026-12-14T22:34:10.399-0500 [DEBUG] [org.gradle.workers.internal.WorkerDaemonExpiration] Will attempt to release 754 of memory
+2026-12-14T22:34:10.399-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 790765568 physical memory requested, 0 released, 498118656 free
+2026-12-14T22:34:10.399-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 1864507392 virtual memory requested, 1253273600 free
+2026-12-14T22:34:10.399-0500 [DEBUG] [org.gradle.workers.internal.WorkerDaemonExpiration] Will attempt to release 1778 of memory
+2026-12-14T22:34:10.400-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 1864507392 virtual memory requested, 0 released, 1253273600 free
+2026-12-14T22:34:12.740-0500 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] Starting periodic daemon health check.
+2026-12-14T22:34:12.746-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire shared lock on daemon addresses registry.
+2026-12-14T22:34:12.748-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-12-14T22:34:12.782-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-12-14T22:34:12.802-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire shared lock on daemon addresses registry.
+2026-12-14T22:34:12.802-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-12-14T22:34:12.803-0500 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-12-14T22:34:12.803-0500 [DEBUG] [org.gradle.launcher.daemon.server.Daemon] Finished periodic daemon health check.
+2026-12-14T22:34:15.392-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 790765568 physical memory requested, 337719296 free
+2026-12-14T22:34:15.392-0500 [DEBUG] [org.gradle.workers.internal.WorkerDaemonExpiration] Will attempt to release 754 of memory
+2026-12-14T22:34:15.395-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 790765568 physical memory requested, 0 released, 337719296 free
+2026-12-14T22:34:15.395-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 1864507392 virtual memory requested, 1237569536 free
+2026-12-14T22:34:15.396-0500 [DEBUG] [org.gradle.workers.internal.WorkerDaemonExpiration] Will attempt to release 1778 of memory
+2026-12-14T22:34:15.396-0500 [DEBUG] [org.gradle.process.internal.health.memory.DefaultMemoryManager] 1864507392 virtual memory requested, 0 released, 1237569536 free
