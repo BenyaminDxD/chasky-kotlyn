@@ -109,6 +109,11 @@ fun AppNav() {
                     modifier = Modifier.padding(padding)
                 )
             }
+            composable1<Comida> {
+                ComidaScreen(
+                    modifier = Modifier.padding(padding)
+                )
+            }
         }
     }
 }
