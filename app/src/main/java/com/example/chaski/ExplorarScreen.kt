@@ -70,7 +70,73 @@ fun ExplorarScreen(modifier: Modifier = Modifier) {
             )
         }
 
-        // AQUI VAN LOS BOTONES Y FILTROS
+        // Botones de sección
+        Row(
+            modifier = Modifier.padding(horizontal = 20.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            BotonSeccion(
+                "Lugares",
+                Icons.Filled.LocationOn,
+                lugaresMotor.size,
+                elegido = seccion == "lugares",
+                modifier = Modifier.weight(1f),
+                onClick = { cambiarSeccion("lugares") }
+            )
+
+            BotonSeccion(
+                "Cultura viva",
+                Icons.Filled.MusicNote,
+                culturaViva.size,
+                elegido = seccion == "cultura",
+                modifier = Modifier.weight(1f),
+                onClick = { cambiarSeccion("cultura") }
+            )
+        }
+
+// Nota de Cultura viva
+        AnimatedVisibility(visible = seccion == "cultura") {
+            Text(
+                "Fiestas, ceremonias, ferias y artesanía de Puno. " +
+                        "No son un lugar fijo: se viven en su pueblo " +
+                        "y en la fecha indicada en cada tarjeta.",
+                fontSize = 13.sp,
+                color = Color.Gray,
+                modifier = Modifier.padding(horizontal = 20.dp),
+            )
+        }
+
+// Filtro por provincia
+        FilaFiltros(
+            "Todas las provincias",
+            PROVINCIAS.associateWith { it },
+            provincia
+        ) {
+            provincia = it
+        }
+
+// Filtro por interés
+        FilaFiltros(
+            "Todos los intereses",
+            CATEGORIAS,
+            categoria
+        ) {
+            categoria = it
+        }
+
+// Filtro por precio
+        AnimatedVisibility(visible = seccion == "lugares") {
+            FilaFiltros(
+                "Todos los precios",
+                NIVELES_PRECIO,
+                precio
+            ) {
+                precio = it
+            }
+        }
+
+// Contador animado
+        ContadorResultados(total)
 
         // AQUI VA LA LISTA (provisional)
         Column(
@@ -83,5 +149,122 @@ fun ExplorarScreen(modifier: Modifier = Modifier) {
                 cultura.forEach { Text("• ${it.nombre}") }
             }
         }
+    }
+}
+@Composable
+fun BotonSeccion(
+    texto: String,
+    icono: ImageVector,
+    cantidad: Int,
+    elegido: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    val fondo by animateColorAsState(
+        if (elegido) Primary else Color.White,
+        label = "fondo"
+    )
+
+    val colorTexto by animateColorAsState(
+        if (elegido) Color.White else Color.DarkGray,
+        label = "texto"
+    )
+
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(fondo)
+            .clickable(onClick = onClick)
+            .padding(vertical = 12.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            icono,
+            contentDescription = null,
+            tint = colorTexto,
+            modifier = Modifier.size(18.dp)
+        )
+
+        Spacer(modifier = Modifier.width(6.dp))
+
+        Text(
+            "$texto ($cantidad)",
+            color = colorTexto,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 14.sp
+        )
+    }
+}
+@Composable
+fun FilaFiltros(
+    textoTodos: String,
+    opciones: Map<String, String>,
+    elegido: String,
+    onElegir: (String) -> Unit,
+) {
+    LazyRow(
+        contentPadding = PaddingValues(horizontal = 20.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        item {
+            FilterChip(
+                selected = elegido.isEmpty(),
+                onClick = { onElegir("") },
+                label = { Text(textoTodos) },
+                shape = CircleShape,
+                colors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = PrimaryContainer,
+                    selectedLabelColor = Color.White,
+                ),
+            )
+        }
+
+        items(opciones.toList()) { (valor, texto) ->
+            FilterChip(
+                selected = valor == elegido,
+                onClick = { onElegir(valor) },
+                label = { Text(texto) },
+                shape = CircleShape,
+                colors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = PrimaryContainer,
+                    selectedLabelColor = Color.White,
+                ),
+            )
+        }
+    }
+}
+@Composable
+fun ContadorResultados(total: Int) {
+    Row(
+        modifier = Modifier.padding(horizontal = 20.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        AnimatedContent(
+            targetState = total,
+            transitionSpec = {
+                if (targetState > initialState) {
+                    (slideInVertically { it } + fadeIn()) togetherWith
+                            (slideOutVertically { -it } + fadeOut())
+                } else {
+                    (slideInVertically { -it } + fadeIn()) togetherWith
+                            (slideOutVertically { it } + fadeOut())
+                }
+            },
+            label = "contador",
+        ) { n ->
+            Text(
+                "$n",
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+                color = Primary
+            )
+        }
+
+        Text(
+            " resultados",
+            fontSize = 13.sp,
+            color = Color.Gray
+        )
     }
 }
