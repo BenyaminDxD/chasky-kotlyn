@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "287427584747",
+    "project_id": "chaski-52075",
+    "storage_bucket": "chaski-52075.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:287427584747:android:3e1f58273b404ff9a294ae",
+        "android_client_info": {
+          "package_name": "com.chaski.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfq0lL265svllKfElVKiNte0CI3W5FwtQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:287427584747:android:647e96908d380cbca294ae",
+        "android_client_info": {
+          "package_name": "com.example.chaski"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfq0lL265svllKfElVKiNte0CI3W5FwtQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

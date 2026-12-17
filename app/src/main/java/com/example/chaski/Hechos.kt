@@ -1,5 +1,4 @@
 package com.example.chaski
-
 object Hechos {
     // clave interna (la que entiende el sistema experto) to texto del chip
     val INTERESES = linkedMapOf(
@@ -53,9 +52,9 @@ object Hechos {
     ): List<String> = buildList {
         addAll(intereses)
         add(tiempo)
-        if (tiempo == POCAS_HORAS) add(MEDIO_DIA) // pocas horas también cubre medio día
+        if (tiempo == POCAS_HORAS) add(MEDIO_DIA)   // pocas horas también cubre medio día
         add(presupuesto)
-        if (presupuesto == ALTO) add(MEDIO) // alto también acepta precio medio
+        if (presupuesto == ALTO) add(MEDIO)         // alto también acepta precio medio
         if (transportePropio) add(TRANSPORTE)
     }
 }

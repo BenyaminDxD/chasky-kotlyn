@@ -3,23 +3,23 @@ package com.example.chaski
 import kotlin.math.pow
 import kotlin.random.Random
 
-// Una línea de "¿Por qué te lo recomendamos?"
+// línea de la explicación
 data class LineaExplicacion(
     val regla: Int,
-    val condiciones: String, // "te interesa la arqueología Y tienes medio día"
-    val nombre: String, // lugar o ruta que concluyó
-    val fuera: Boolean, // true == descartado por presupuesto
+    val condiciones: String,   // condiciones en texto
+    val nombre: String,        // lugar o ruta que concluyó
+    val fuera: Boolean,        // true = descartado por presupuesto
 )
 
-// Una tarjeta del carrusel "Más lugares según tus intereses"
+// tarjeta del carrusel de sugerencias
 data class Sugerencia(val lugar: LugarMotor, val match: Int)
 
-// Todo lo que necesita ResultadoScreen (las variables que app.py manda a resultado.html)
+// datos para ResultadoScreen (lo que app.py manda a resultado.html)
 data class Recomendacion(
-    val lugar: LugarMotor?, // null == no hubo coincidencia
-    val score: Double,
-    val coincidencia: Double, // 0..1, la "Coincidencia IA"
-    val fueraDePresupuesto: Boolean, // 0..1, qué parte de tus intereses cubre
+    val lugar: LugarMotor?,            // null = no hubo coincidencia
+    val score: Double,                 // 0..1, la "Coincidencia IA"
+    val coincidencia: Double,          // 0..1, intereses cubiertos
+    val fueraDePresupuesto: Boolean,
     val explicacion: List<LineaExplicacion>,
     val rutas: List<String>,
     val sugerencias: List<Sugerencia>,
@@ -46,7 +46,7 @@ fun interesesDe(hechos: List<String>): Set<String> =
 private fun lugarDe(conclusion: String): LugarMotor? =
     lugaresMotor[conclusion.removePrefix("recomendar_")]
 
-// Lo mismo que hace la ruta /resultado de app.py, paso a paso
+// Equivalente a la ruta /resultado de app.py
 fun recomendar(hechos: List<String>, azar: Random = Random.Default): Recomendacion {
     // 1. Forward Chaining
     val motor = construirMotor()
@@ -55,8 +55,8 @@ fun recomendar(hechos: List<String>, azar: Random = Random.Default): Recomendaci
     val explicaciones = motor.explicaciones
     val intereses = interesesDe(hechos)
 
-    // 2. Score híbrido == 0.50 reglas + 0.30 categorías + 0.10 popularidad + 0.10 satisfacción
-    // (sin base de datos: popularidad 0 y satisfacción 4.0 para todos)
+    // 2. Score híbrido = 0.50 reglas + 0.30 categorías + 0.10 popularidad + 0.10 satisfacción
+    //    (popularidad 0 y satisfacción 4.0 por defecto)
     val puntuadas = conclusiones.map { c ->
         val l = lugarDe(c.conclusion)
         val cat = if (intereses.isNotEmpty() && l != null)
@@ -88,7 +88,7 @@ fun recomendar(hechos: List<String>, azar: Random = Random.Default): Recomendaci
     val fueraDePresupuesto = lugares.isNotEmpty() && enPresupuesto.isEmpty()
     val candidatos = enPresupuesto.ifEmpty { lugares }.toMutableList()
 
-    // 5. Ruleta entre los 3 mejores (peso score al cubo)
+    // 5. Ruleta entre los 3 mejores (peso = score al cubo)
     if (candidatos.size > 1) {
         val pesos = candidatos.take(3).map { maxOf(it.score, 0.01).pow(3) }
         var tiro = azar.nextDouble() * pesos.sum()
@@ -97,7 +97,7 @@ fun recomendar(hechos: List<String>, azar: Random = Random.Default): Recomendaci
             tiro -= pesos[elegido]
             elegido++
         }
-        candidatos.add(0, candidatos.removeAt(elegido)) // el elegido pasa al primer lugar
+        candidatos.add(0, candidatos.removeAt(elegido))   // el elegido pasa al primer lugar
     }
 
     val top = candidatos.firstOrNull()
@@ -115,8 +115,8 @@ fun recomendar(hechos: List<String>, azar: Random = Random.Default): Recomendaci
         )
     }
 
-    // 7. Más lugares: primero los que cubren TODOS tus intereses, luego los parciales
-    val otros = lugaresMotor.values
+    // 7. Sugerencias: primero las que cubren todos los intereses
+    val otros = todosLosLugares          // los 14 del motor + el catálogo con foto
         .filter { it != lugar && it.nivelPrecio in precios }
         .map { it to (it.categorias intersect intereses).size }
         .filter { (_, n) -> n > 0 }

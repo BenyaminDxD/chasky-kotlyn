@@ -1,5 +1,6 @@
 package com.example.chaski
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -21,6 +22,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.DirectionsRun
+import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.LocationOn
@@ -29,6 +31,7 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -46,6 +49,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -97,13 +101,19 @@ fun BienvenidaScreen(onRegistrarse: () -> Unit, onIniciarSesion: () -> Unit) {
     }
 }
 
+
 @Composable
-fun RegistroScreen(onContinuar: () -> Unit) {
+fun RegistroScreen(onListo: () -> Unit, onTengoCuenta: () -> Unit) {
+    val contexto = LocalContext.current
     var nombre by remember { mutableStateOf("") }
+    var apellidos by remember { mutableStateOf("") }
     var edad by remember { mutableStateOf("") }
     var correo by remember { mutableStateOf("") }
     var clave by remember { mutableStateOf("") }
+    var clave2 by remember { mutableStateOf("") }
     var primeraVisita by remember { mutableStateOf(false) }
+    var cargando by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
 
     Column(
         modifier = Modifier
@@ -120,19 +130,30 @@ fun RegistroScreen(onContinuar: () -> Unit) {
             textAlign = TextAlign.Center)
         Spacer(Modifier.height(20.dp))
 
-        OutlinedTextField(nombre, { nombre = it }, label = { Text("Nombre completo") },
-            leadingIcon = { Icon(Icons.Filled.Person, null) }, modifier = Modifier.fillMaxWidth())
-        OutlinedTextField(edad, { edad = it }, label = { Text("Edad") },
-            leadingIcon = { Icon(Icons.Filled.CalendarMonth, null) },
+        OutlinedTextField(nombre, { nombre = it }, label = { Text("Nombre") },
+            leadingIcon = { Icon(Icons.Filled.Person, null) }, singleLine = true,
+            modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(apellidos, { apellidos = it }, label = { Text("Apellidos") },
+            leadingIcon = { Icon(Icons.Filled.Badge, null) }, singleLine = true,
+            modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(edad, { edad = it.filter { c -> c.isDigit() }.take(3) }, label = { Text("Edad (opcional)") },
+            leadingIcon = { Icon(Icons.Filled.CalendarMonth, null) }, singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.fillMaxWidth())
-        OutlinedTextField(correo, { correo = it }, label = { Text("Correo electrónico (opcional)") },
-            leadingIcon = { Icon(Icons.Filled.Email, null) },
+        OutlinedTextField(correo, { correo = it }, label = { Text("Correo electrónico") },
+            leadingIcon = { Icon(Icons.Filled.Email, null) }, singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             modifier = Modifier.fillMaxWidth())
-        OutlinedTextField(clave, { clave = it }, label = { Text("Contraseña") },
-            leadingIcon = { Icon(Icons.Filled.Lock, null) },
+        OutlinedTextField(clave, { clave = it }, label = { Text("Contraseña (mínimo 6)") },
+            leadingIcon = { Icon(Icons.Filled.Lock, null) }, singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(clave2, { clave2 = it }, label = { Text("Repite la contraseña") },
+            leadingIcon = { Icon(Icons.Filled.Lock, null) }, singleLine = true,
+            visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            isError = clave2.isNotEmpty() && clave2 != clave,
             modifier = Modifier.fillMaxWidth())
 
         Spacer(Modifier.height(12.dp))
@@ -149,13 +170,117 @@ fun RegistroScreen(onContinuar: () -> Unit) {
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxWidth().height(120.dp).clip(RoundedCornerShape(12.dp)))
 
+        // mensaje de error de Firebase o de validación
+        error?.let {
+            Spacer(Modifier.height(8.dp))
+            Text(it, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
+        }
+
         Spacer(Modifier.height(16.dp))
         Button(
-            onClick = onContinuar,
-            enabled = nombre.isNotBlank() && clave.length >= 6,
+            onClick = {
+                // primero reviso yo, después Firebase
+                error = when {
+                    !correoValido(correo) -> "Escribe un correo válido"
+                    clave.length < 6 -> "La contraseña debe tener al menos 6 caracteres"
+                    clave != clave2 -> "Las contraseñas no coinciden"
+                    else -> null
+                }
+                if (error == null) {
+                    cargando = true
+                    Cuenta.registrar(
+                        nombre, apellidos, correo, clave, edad.toIntOrNull(), primeraVisita,
+                        onListo = {
+                            cargando = false
+                            Toast.makeText(contexto, "¡Bienvenido, ${nombre.trim()}!", Toast.LENGTH_SHORT).show()
+                            onListo()
+                        },
+                        onError = { cargando = false; error = it }
+                    )
+                }
+            },
+            enabled = !cargando && nombre.isNotBlank() && apellidos.isNotBlank() &&
+                    correo.isNotBlank() && clave.isNotEmpty(),
             colors = ButtonDefaults.buttonColors(containerColor = Primary),
             modifier = Modifier.fillMaxWidth().height(52.dp)
-        ) { Text("Continuar →") }
+        ) {
+            if (cargando) CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(22.dp))
+            else Text("Crear cuenta →")
+        }
+        TextButton(onClick = onTengoCuenta) { Text("Ya tengo cuenta → Iniciar sesión") }
     }
 }
 
+@Composable
+fun LoginScreen(onListo: () -> Unit, onCrearCuenta: () -> Unit) {
+    val contexto = LocalContext.current
+    var correo by remember { mutableStateOf("") }
+    var clave by remember { mutableStateOf("") }
+    var cargando by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .systemBarsPadding()
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text("CHASKI", color = Primary, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+        Spacer(Modifier.height(16.dp))
+        Image(painterResource(R.drawable.llachon), null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxWidth().height(160.dp).clip(RoundedCornerShape(12.dp)))
+        Spacer(Modifier.height(16.dp))
+        Text("Hola de nuevo", fontSize = 26.sp, fontWeight = FontWeight.Bold)
+        Text("Inicia sesión para seguir con tu viaje.", textAlign = TextAlign.Center)
+        Spacer(Modifier.height(20.dp))
+
+        OutlinedTextField(correo, { correo = it }, label = { Text("Correo electrónico") },
+            leadingIcon = { Icon(Icons.Filled.Email, null) }, singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+            modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(clave, { clave = it }, label = { Text("Contraseña") },
+            leadingIcon = { Icon(Icons.Filled.Lock, null) }, singleLine = true,
+            visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            modifier = Modifier.fillMaxWidth())
+
+        // olvidé mi contraseña: Firebase manda un correo
+        TextButton(
+            onClick = {
+                if (!correoValido(correo)) error = "Escribe tu correo arriba para recuperar la contraseña"
+                else Cuenta.recuperarClave(correo,
+                    onListo = {
+                        error = null
+                        Toast.makeText(contexto, "Te enviamos un correo para cambiar tu contraseña", Toast.LENGTH_LONG).show()
+                    },
+                    onError = { error = it })
+            },
+            modifier = Modifier.align(Alignment.End)
+        ) { Text("¿Olvidaste tu contraseña?") }
+
+        error?.let {
+            Text(it, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
+            Spacer(Modifier.height(8.dp))
+        }
+
+        Button(
+            onClick = {
+                error = null
+                cargando = true
+                Cuenta.iniciarSesion(correo, clave,
+                    onListo = { cargando = false; onListo() },
+                    onError = { cargando = false; error = it })
+            },
+            enabled = !cargando && correo.isNotBlank() && clave.isNotEmpty(),
+            colors = ButtonDefaults.buttonColors(containerColor = Primary),
+            modifier = Modifier.fillMaxWidth().height(52.dp)
+        ) {
+            if (cargando) CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(22.dp))
+            else Text("Iniciar sesión")
+        }
+        TextButton(onClick = onCrearCuenta) { Text("¿No tienes cuenta? Regístrate") }
+    }
+}

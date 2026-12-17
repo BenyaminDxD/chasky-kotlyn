@@ -1,5 +1,4 @@
 package com.example.chaski
-
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
@@ -38,13 +37,13 @@ import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import com.example.chaski.ui.theme.*
-
 @Composable
 fun RutasScreen(
     onVerRecomendacion: (List<String>) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val foto = remember { destinos.random().foto }
+
     val intereses = rememberSaveable(
         saver = listSaver(save = { it.toList() }, restore = { it.toMutableStateList() })
     ) { mutableStateListOf<String>() }
@@ -56,7 +55,7 @@ fun RutasScreen(
     ConstraintLayout(modifier = modifier.fillMaxSize()) {
         val (contenido, barraBoton) = createRefs()
 
-        // Parte que se desliza: desde arriba hasta ENCIMA del botón
+        // contenido con scroll, hasta el botón
         Column(
             modifier = Modifier
                 .constrainAs(contenido) {
@@ -85,7 +84,7 @@ fun RutasScreen(
             FilaTransporte(transporte, onCambiar = { transporte = it })
         }
 
-        // Barra del botón: pegada abajo, de lado a lado
+        // botón fijo abajo
         Surface(
             shadowElevation = 8.dp,
             modifier = Modifier.constrainAs(barraBoton) {
@@ -96,6 +95,7 @@ fun RutasScreen(
             },
         ) {
             BotonRecomendacion(
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
                 onClick = {
                     if (intereses.isEmpty()) {
                         error = "Selecciona al menos un tipo de turismo."
@@ -103,20 +103,13 @@ fun RutasScreen(
                         onVerRecomendacion(Hechos.construir(intereses, tiempo, presupuesto, transporte))
                     }
                 },
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
             )
         }
     }
 }
+
 @Composable
 fun Portada(foto: Int) {
-    val transicion = rememberInfiniteTransition(label = "zoom")
-    val escala by transicion.animateFloat(
-        initialValue = 1f,
-        targetValue = 1.12f,
-        animationSpec = infiniteRepeatable(tween(9000, easing = LinearEasing), RepeatMode.Reverse),
-        label = "escala",
-    )
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -127,7 +120,7 @@ fun Portada(foto: Int) {
             painter = painterResource(foto),
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize().scale(escala) // aplica el zoom
+            modifier = Modifier.fillMaxSize()
         )
         Box(
             modifier = Modifier
@@ -140,11 +133,13 @@ fun Portada(foto: Int) {
         }
     }
 }
+
 @Preview(showBackground = true)
 @Composable
 fun RutasPreview() {
     ChaskiTheme {
         RutasScreen(onVerRecomendacion = {})
+
     }
 }
 @OptIn(ExperimentalLayoutApi::class)
@@ -156,25 +151,9 @@ fun SeccionIntereses(elegidos: List<String>, onCambiar: (String) -> Unit) {
                 "¿Qué te interesa?", fontSize = 20.sp, fontWeight = FontWeight.Bold,
                 modifier = Modifier.weight(1f)
             )
-            AnimatedContent(
-                targetState = elegidos.size,
-                transitionSpec = {
-                    if (targetState > initialState) {
-                        // sube: el nuevo entra por abajo, el viejo sale por arriba
-                        (slideInVertically { it } + fadeIn()) togetherWith
-                                (slideOutVertically { -it } + fadeOut())
-                    } else {
-                        // baja: al revés
-                        (slideInVertically { -it } + fadeIn()) togetherWith
-                                (slideOutVertically { it } + fadeOut())
-                    }
-                },
-                label = "contador",
-            ) { n ->
-                Text(if (n == 1) "1 elegido" else "$n elegidos", color = Primary, fontSize = 13.sp)
-            }
+            Text("${elegidos.size} elegidos", color = Primary, fontSize = 13.sp)
         }
-        // FlowRow: Row que baja de línea cuando no cabe (flex-wrap de la web)
+        // FlowRow (como flex-wrap)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Hechos.INTERESES.forEach { (clave, etiqueta) ->
                 FilterChip(
@@ -214,8 +193,8 @@ fun TarjetaHorario(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val fondo by animateColorAsState(if (seleccionada) PrimaryContainer else Color.White, label = "fondo")
-    val texto by animateColorAsState(if (seleccionada) Color.White else Color.Black, label = "texto")
+    val fondo = if (seleccionada) PrimaryContainer else Color.White
+    val texto = if (seleccionada) Color.White else Color.Black
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(12.dp),
@@ -234,6 +213,7 @@ fun TarjetaHorario(
         }
     }
 }
+
 @Composable
 fun SeccionPresupuesto(presupuesto: String, onElegir: (String) -> Unit) {
     Card(
@@ -263,36 +243,27 @@ fun OpcionPresupuesto(
     seleccionada: Boolean,
     onClick: () -> Unit,
 ) {
-    val borde by animateColorAsState(if (seleccionada) Primary else Color.Transparent, label = "borde")
     Card(
         shape = RoundedCornerShape(12.dp),
-        border = BorderStroke(2.dp, borde),
         colors = CardDefaults.cardColors(containerColor = Color.White),
         modifier = Modifier
             .fillMaxWidth()
-            .selectable(selected = seleccionada, onClick = onClick, role = Role.RadioButton)
-            .animateContentSize(), // si cambia de alto, lo anima
+            // toda la tarjeta es seleccionable
+            .selectable(selected = seleccionada, onClick = onClick, role = Role.RadioButton),
     ) {
         Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            RadioButton(selected = seleccionada, onClick = null)
+            RadioButton(selected = seleccionada, onClick = null)   // el clic lo maneja la Card
             Spacer(modifier = Modifier.width(8.dp))
             Icon(icono, contentDescription = null, tint = Primary)
             Spacer(modifier = Modifier.width(12.dp))
             Column {
                 Text(titulo, fontWeight = FontWeight.SemiBold)
                 Text(detalle, fontSize = 12.sp, color = Color.Gray)
-                if (seleccionada) {
-                    Text(
-                        // esta línea solo existe en la elegida
-                        "✓ Filtraremos tus lugares con este presupuesto",
-                        fontSize = 12.sp, color = Primary,
-                        modifier = Modifier.padding(top = 4.dp)
-                    )
-                }
             }
         }
     }
 }
+
 @Composable
 fun FilaTransporte(activo: Boolean, onCambiar: (Boolean) -> Unit) {
     Card(
@@ -317,21 +288,17 @@ fun FilaTransporte(activo: Boolean, onCambiar: (Boolean) -> Unit) {
                 Text("Tengo transporte propio", fontWeight = FontWeight.SemiBold)
                 Text("Vehículo personal o alquilado", fontSize = 12.sp, color = Color.Gray)
             }
-            Switch(checked = activo, onCheckedChange = null) // el clic lo maneja la Card
+            Switch(checked = activo, onCheckedChange = null)   // el clic lo maneja la Card
         }
     }
 }
+
 @Composable
 fun MensajeError(error: String?) {
-    AnimatedVisibility(
-        visible = error != null,
-        enter = expandVertically() + fadeIn(),
-        exit = fadeOut() + shrinkVertically(),
-    ) {
+    if (error != null) {
         Surface(color = MaterialTheme.colorScheme.errorContainer, shape = RoundedCornerShape(12.dp)) {
             Text(
-                error.orEmpty(), // orEmpty: si es null, texto vacío (mientras se va)
-                color = MaterialTheme.colorScheme.onErrorContainer,
+                error, color = MaterialTheme.colorScheme.onErrorContainer,
                 modifier = Modifier.fillMaxWidth().padding(12.dp)
             )
         }
@@ -340,24 +307,14 @@ fun MensajeError(error: String?) {
 
 @Composable
 fun BotonRecomendacion(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val interaccion = remember { MutableInteractionSource() }
-    val presionado by interaccion.collectIsPressedAsState()
-    val escala by animateFloatAsState(if (presionado) 0.95f else 1f, label = "presion")
-    val giro by rememberInfiniteTransition(label = "giro").animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = infiniteRepeatable(tween(4000, easing = LinearEasing)),
-        label = "angulo",
-    )
     Button(
         onClick = onClick,
-        interactionSource = interaccion,
         shape = CircleShape,
         colors = ButtonDefaults.buttonColors(containerColor = Primary),
-        modifier = modifier.fillMaxWidth().height(52.dp).scale(escala),
+        modifier = modifier.fillMaxWidth().height(52.dp),
     ) {
         Text("Ver recomendación", fontWeight = FontWeight.SemiBold)
         Spacer(modifier = Modifier.width(8.dp))
-        Icon(Icons.Filled.AutoAwesome, contentDescription = null, modifier = Modifier.rotate(giro))
+        Icon(Icons.Filled.AutoAwesome, contentDescription = null)
     }
 }
