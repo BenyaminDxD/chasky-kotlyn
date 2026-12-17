@@ -118,28 +118,17 @@ val culturaViva = listOf(
         setOf("cultura")),
 )
 
-// Provincia de cada lugar del motor (columna "Provincia" del CSV)
-private val PROVINCIA_DE = mapOf(
-    "sillustani" to "Puno", "uros" to "Puno", "taquile" to "Puno",
-    "cutimbo" to "Puno", "amantani" to "Puno", "chucuito" to "Puno",
-    "capachica" to "Puno", "catedral_puno" to "Puno", "kuntur_wasi" to "Puno",
-    "museo_dreyer" to "Puno", "juli" to "Chucuito", "aramu_muru" to "El Collao",
-    "lampa" to "Lampa", "pukara" to "Lampa",
-)
-
-// propiedad de extensión: provincia de un LugarMotor
-val LugarMotor.provincia: String
-    get() = PROVINCIA_DE[clave] ?: PROVINCIA_CATALOGO[clave] ?: "Puno"
-
-// lugares del motor + catálogo
-val todosLosLugares: List<LugarMotor> = lugaresMotor.values + lugaresCatalogo
+// lugares que llegaron de Firestore (get(): siempre la lista más nueva)
+val todosLosLugares: List<LugarMotor>
+    get() = Lugares.lista
 
 // clave -> lugar (para los favoritos de Room)
-val lugarPorClave: Map<String, LugarMotor> = todosLosLugares.associateBy { it.clave }
+val lugarPorClave: Map<String, LugarMotor>
+    get() = todosLosLugares.associateBy { it.clave }
 
 // Provincias sin repetir: Puno primero y luego en orden alfabético (como app.py)
-val PROVINCIAS: List<String> =
-    (todosLosLugares.map { it.provincia } + culturaViva.map { it.provincia })
+val PROVINCIAS: List<String>
+    get() = (todosLosLugares.map { it.provincia } + culturaViva.map { it.provincia })
         .distinct()
         .sortedWith(compareBy<String>({ it != "Puno" }, { it }))
 

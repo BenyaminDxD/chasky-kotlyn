@@ -10,6 +10,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        Lugares.iniciar(this)   // empieza a escuchar los lugares de Firestore
         setContent {
             ChaskiTheme {
                 AppNav()

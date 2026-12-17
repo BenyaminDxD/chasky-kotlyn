@@ -72,11 +72,12 @@ fun construirMotor(): SistemaExperto {
 
     // regla de recomendación con el detalle del lugar
     fun lugar(condiciones: List<String>, clave: String, texto: String) {
-        val l = lugaresMotor.getValue(clave)
+        // el lugar viene de Firestore; si aún no llegó, se usa solo el texto
+        val l = lugaresMotor[clave]
         motor.agregarRegla(
             condiciones,
             "recomendar_$clave",
-            "${l.nombre}: $texto | Entrada: ${l.precio} | Duración: ${l.duracion}",
+            if (l == null) texto else "${l.nombre}: $texto | Entrada: ${l.precio} | Duración: ${l.duracion}",
             SATISFACCION_INICIAL,
         )
     }

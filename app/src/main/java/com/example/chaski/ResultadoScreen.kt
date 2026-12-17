@@ -48,7 +48,7 @@ fun ResultadoScreen(
     // semilla guardada para no cambiar la recomendación al girar
     val semilla = rememberSaveable { Random.nextInt() }
     // el motor corre una sola vez
-    val rec = remember(hechos, semilla) { recomendar(hechos, Random(semilla)) }
+    val rec = remember(hechos, semilla, Lugares.lista) { recomendar(hechos, Random(semilla)) }
     val lugar = rec.lugar
 
     // historial: guarda la recomendación #1 en Room

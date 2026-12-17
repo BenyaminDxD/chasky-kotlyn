@@ -107,7 +107,22 @@ fun ExplorarScreen(modifier: Modifier = Modifier) {
 
         // lista de tarjetas (key para no mezclar estados al filtrar)
         val vacia = if (seccion == "lugares") lugares.isEmpty() else cultura.isEmpty()
-        if (vacia) {
+        if (seccion == "lugares" && todosLosLugares.isEmpty()) {
+            // todavía no llegan los lugares de Firestore (o hubo un error)
+            item {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    if (Lugares.cargando) CircularProgressIndicator(color = Primary)
+                    Text(
+                        Lugares.error ?: "Cargando lugares desde Firebase…",
+                        fontSize = 14.sp, color = Color.Gray, textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(top = 12.dp),
+                    )
+                }
+            }
+        } else if (vacia) {
             item { SinResultadosExplorar(onQuitarFiltros = { cambiarSeccion(seccion) }) }
         } else if (seccion == "lugares") {
             items(lugares, key = { it.clave }) { lugar ->

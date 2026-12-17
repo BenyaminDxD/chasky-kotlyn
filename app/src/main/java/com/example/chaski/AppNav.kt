@@ -37,8 +37,11 @@ fun AppNav() {
     val primeraPantalla: Any = remember { if (Cuenta.usuarioActual != null) Inicio else Bienvenida }
 
     // después de registrarse o iniciar sesión: borra Bienvenida/Login/Registro del historial
-    fun entrarALaApp() = navController.navigate(Inicio) {
-        popUpTo(navController.graph.id) { inclusive = true }
+    fun entrarALaApp() {
+        Lugares.alIniciarSesion()   // si Firestore está vacío, sube los lugares
+        navController.navigate(Inicio) {
+            popUpTo(navController.graph.id) { inclusive = true }
+        }
     }
 
     fun cerrarSesion() {
