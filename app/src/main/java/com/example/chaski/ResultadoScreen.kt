@@ -34,6 +34,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import com.example.chaski.ui.theme.*
 import kotlinx.coroutines.launch
 import kotlin.random.Random
@@ -152,7 +153,9 @@ fun BotonesFinales(onNuevaConsulta: () -> Unit, onCambiarPreferencias: () -> Uni
 @Composable
 fun FotoOGradiente(foto: Int?, modifier: Modifier = Modifier) {
     if (foto != null) {
-        Image(painter = painterResource(foto), contentDescription = null,
+        // AsyncImage (Coil) lee la foto en segundo plano y a su tamaño real en pantalla.
+        // painterResource la leía en el hilo principal y agrandada ×3: la pantalla se trababa.
+        AsyncImage(model = foto, contentDescription = null,
             contentScale = ContentScale.Crop, modifier = modifier)
     } else {
         // sin foto: degradado morado

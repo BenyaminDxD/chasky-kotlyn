@@ -66,7 +66,15 @@ fun ComidaScreen(modifier: Modifier = Modifier) {
             modifier = Modifier.padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            localesDe(activa).forEach { TarjetaComida(it, ubicacion) }
+            // si Firestore dio error se avisa, pero la lista se sigue viendo (copia local)
+            ComidaNube.error?.let { Text(it, fontSize = 12.sp, color = Color(0xFFB3261E)) }
+            // se muestran YA; cuando llega la ubicación se ordenan del más cercano al más lejano
+            val locales = localesDe(activa).let { lista ->
+                val yo = ubicacion as? EstadoUbicacion.Lista
+                if (yo == null) lista
+                else lista.sortedBy { distanciaKm(yo.latitud, yo.longitud, it.latitud, it.longitud) }
+            }
+            locales.forEach { TarjetaComida(it, ubicacion) }
         }
     }
 }

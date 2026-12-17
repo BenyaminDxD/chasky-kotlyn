@@ -11,6 +11,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         Lugares.iniciar(this)   // empieza a escuchar los lugares de Firestore
+        ComidaNube.iniciar(this)    // y los locales de comida
         setContent {
             ChaskiTheme {
                 AppNav()

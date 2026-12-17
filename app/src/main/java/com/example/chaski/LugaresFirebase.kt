@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
+import com.google.firebase.firestore.MetadataChanges
 import org.json.JSONArray
 
 // Los lugares turísticos viven en Firestore, colección "lugares".
@@ -36,7 +37,8 @@ object Lugares {
         appContext = context.applicationContext
         if (escucha != null) return
 
-        escucha = coleccion.addSnapshotListener { snap, e ->
+        // MetadataChanges.INCLUDE: también avisa cuando el servidor confirma "está vacía"
+        escucha = coleccion.addSnapshotListener(MetadataChanges.INCLUDE) { snap, e ->
             if (e != null) {
                 error = "No se pudieron leer los lugares: ${e.localizedMessage}"
                 cargando = false

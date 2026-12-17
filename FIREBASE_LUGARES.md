@@ -1,4 +1,4 @@
-# Lugares en Firestore (ya no en el código)
+# Lugares y Comida en Firestore (ya no en el código)
 
 ## Qué cambió
 - Antes: los 99 lugares estaban escritos en `LugaresMotor.kt` y `LugaresCatalogo.kt`.
@@ -35,13 +35,18 @@ service cloud.firestore {
       allow read: if true;
       allow write: if request.auth != null;
     }
+    // comida: igual que lugares
+    match /comida/{id} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
   }
 }
 ```
 
 3. En Android Studio: **Sync**, ejecuta la app **con internet** e **inicia sesión**. La app ve que `lugares` está vacía y sube los 99 lugares sola (tarda 1-2 segundos).
-4. Vuelve a Firestore → **Datos**: verás la colección `lugares` con 99 documentos.
-5. (Opcional, más seguro) Cuando ya estén subidos, cambia `allow write: if request.auth != null;` por `allow write: if false;` para que solo tú los edites desde la consola.
+4. Vuelve a Firestore → **Datos**: verás la colección `lugares` con 99 documentos y la colección `comida` con 21.
+5. (Opcional, más seguro) Cuando ya estén subidos, en `lugares` y `comida` cambia `allow write: if request.auth != null;` por `allow write: if false;` para que solo tú los edites desde la consola.
 
 ## Cómo probarlo delante del profe
 - En Firebase Console abre `lugares` → `uros` → cambia `precio` a `S/ 20 aprox.`. En la app (Explorar) el precio cambia **solo, sin reinstalar**, porque usamos `addSnapshotListener` (escucha en tiempo real).
@@ -54,3 +59,24 @@ service cloud.firestore {
 
 ## Explicación corta para el profe
 "Los lugares ya no están en el código. Están en Cloud Firestore, colección `lugares`. Al abrir la app, `Lugares.iniciar()` registra un `addSnapshotListener`: Firestore manda los documentos, los convierto a `LugarMotor` y los guardo en un `mutableStateOf`, así Compose redibuja Explorar, Resultado, Mi viaje y Plan automáticamente. Firestore guarda caché offline, así que funciona sin internet. La primera vez la colección está vacía y la app la llena desde un JSON (semilla). Las fotos se quedan en drawable y Firestore solo guarda el nombre, para no usar Storage, que es de pago."
+
+---
+
+# Comida en Firestore
+
+Funciona igual que los lugares, pero con la colección `comida` (21 locales).
+
+| Archivo | Qué hace |
+|---|---|
+| `ComidaFirebase.kt` (nuevo) | `object ComidaNube`: escucha la colección `comida`, convierte cada documento en `LugarGastronomico` y lo guarda en `ComidaNube.lista`. Si está vacía, la llena con la semilla. |
+| `assets/comida_semilla.json` (nuevo) | Los 21 locales en JSON, solo para la primera vez. |
+| `ComidaDatos.kt` | Ya no tiene la lista de locales: `gastronomia` ahora es `get() = ComidaNube.lista`. Siguen aquí `CATEGORIAS_COMIDA`, `localesDe()`, la fórmula **Haversine** (`distanciaKm`), `textoDistancia()` y `abrirEnGoogleMaps()`. |
+| `ComidaScreen.kt` | Muestra "Cargando locales desde Firebase…" mientras llegan. |
+| `MainActivity.kt`, `AppNav.kt` | Llaman a `ComidaNube.iniciar(this)` y `ComidaNube.alIniciarSesion()`. |
+
+Campos de cada documento (id = nombre en minúsculas con `_`, ej. `mojsa_restaurant`):
+`nombre`, `categoria` (Restaurantes, Bares, Vida Nocturna, Heladerías, Pollerías o Parques), `rating` (number), `resenas` (number), `direccion`, `precio`, `tip`, `latitud` (number), `longitud` (number), `foto`, `orden` (number).
+
+**La distancia sigue funcionando**: Firestore solo da `latitud` y `longitud` del local; el teléfono toma tu ubicación y calcula los km con Haversine en `distanciaKm()`, igual que antes.
+
+**Para el profe:** "La comida usa el mismo patrón que los lugares: un `object` que escucha la colección `comida` con `addSnapshotListener`, guarda los datos en un `mutableStateOf` y Compose redibuja la pantalla. Firestore da las coordenadas y la app calcula la distancia con la fórmula de Haversine."

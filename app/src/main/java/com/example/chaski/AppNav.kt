@@ -39,6 +39,7 @@ fun AppNav() {
     // después de registrarse o iniciar sesión: borra Bienvenida/Login/Registro del historial
     fun entrarALaApp() {
         Lugares.alIniciarSesion()   // si Firestore está vacío, sube los lugares
+        ComidaNube.alIniciarSesion()    // y los locales de comida
         navController.navigate(Inicio) {
             popUpTo(navController.graph.id) { inclusive = true }
         }

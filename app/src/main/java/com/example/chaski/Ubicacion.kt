@@ -6,6 +6,8 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.location.LocationManager
 import android.os.CancellationSignal
+import android.os.Handler
+import android.os.Looper
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.*
@@ -27,25 +29,51 @@ fun tienePermisoUbicacion(context: Context): Boolean =
         ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) ==
         PackageManager.PERMISSION_GRANTED
 
-// Pide la ubicación actual una vez (LocationManager)
+// Pide la ubicación (LocationManager), sin hacer esperar a la pantalla:
+// 1. al instante: la última ubicación conocida (si el teléfono tiene una guardada)
+// 2. luego: la ubicación actual, para afinar
+// 3. si en 8 segundos no llegó nada (emulador o GPS sin señal): SinGps
 @SuppressLint("MissingPermission")   // el permiso se revisa antes
 fun leerUbicacion(context: Context, alTerminar: (EstadoUbicacion) -> Unit) {
     val gestor = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
     val proveedor = when {
+        gestor.isProviderEnabled(LocationManager.NETWORK_PROVIDER) -> LocationManager.NETWORK_PROVIDER // más rápido
         gestor.isProviderEnabled(LocationManager.GPS_PROVIDER) -> LocationManager.GPS_PROVIDER
-        gestor.isProviderEnabled(LocationManager.NETWORK_PROVIDER) -> LocationManager.NETWORK_PROVIDER
         else -> {
             alTerminar(EstadoUbicacion.SinGps)
             return
         }
     }
+    var yaHay = false
+
+    // 1. última ubicación conocida: no espera nada
+    val ultima = gestor.getLastKnownLocation(proveedor)
+        ?: gestor.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+    if (ultima != null) {
+        yaHay = true
+        alTerminar(EstadoUbicacion.Lista(ultima.latitude, ultima.longitude))
+    }
+
+    // 3. límite de espera
+    val cancelar = CancellationSignal()
+    Handler(Looper.getMainLooper()).postDelayed({
+        if (!yaHay) {
+            cancelar.cancel()
+            alTerminar(EstadoUbicacion.SinGps)
+        }
+    }, 8000)
+
+    // 2. ubicación actual
     LocationManagerCompat.getCurrentLocation(
-        gestor, proveedor, CancellationSignal(), ContextCompat.getMainExecutor(context)
+        gestor, proveedor, cancelar, ContextCompat.getMainExecutor(context)
     ) { ubicacion ->
-        alTerminar(
-            if (ubicacion != null) EstadoUbicacion.Lista(ubicacion.latitude, ubicacion.longitude)
-            else EstadoUbicacion.SinGps
-        )
+        if (ubicacion != null) {
+            yaHay = true
+            alTerminar(EstadoUbicacion.Lista(ubicacion.latitude, ubicacion.longitude))
+        } else if (!yaHay) {
+            yaHay = true
+            alTerminar(EstadoUbicacion.SinGps)
+        }
     }
 }
 
