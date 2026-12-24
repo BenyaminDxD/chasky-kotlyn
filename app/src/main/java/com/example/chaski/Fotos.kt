@@ -131,6 +131,24 @@ val FOTOS: Map<String, Int> = mapOf(
     "the_simp_zone" to R.drawable.the_simp_zone,
     "tulipans_restaurant_pizzeria" to R.drawable.tulipans_restaurant_pizzeria,
     "zona_minera_de_ananea_la_rinconada" to R.drawable.zona_minera_de_ananea_la_rinconada,
+    // fiestas y tradiciones (Cultura viva)
+    "festividad_de_la_virgen_de_la_candelaria" to R.drawable.festividad_de_la_virgen_de_la_candelaria,
+    "ano_nuevo_andino" to R.drawable.ano_nuevo_andino,
+    "feria_de_arte_popular_en_miniatura_alasitas" to R.drawable.feria_de_arte_popular_en_miniatura_alasitas,
+    "quqawi" to R.drawable.quqawi,
+    "ceremonia_del_apu_kankawi_de_juruhuanani" to R.drawable.ceremonia_del_apu_kankawi_de_juruhuanani,
+    "festividad_de_la_santisima_virgen_de_natividad_de_culta" to R.drawable.festividad_de_la_santisima_virgen_de_natividad_de_culta,
+    "festividad_del_senor_de_exaltacion_pataza" to R.drawable.festividad_del_senor_de_exaltacion_pataza,
+    "festividad_octava_de_la_virgen_de_la_natividad_de_acora" to R.drawable.festividad_octava_de_la_virgen_de_la_natividad_de_acora,
+    "festividad_de_la_octava_del_nino_jesus" to R.drawable.festividad_de_la_octava_del_nino_jesus,
+    "festividad_patronal_de_la_virgen_inmaculada_concepcion" to R.drawable.festividad_patronal_de_la_virgen_inmaculada_concepcion,
+    "festividad_de_la_exaltacion_de_la_santa_cruz_u_orqu_phista" to R.drawable.festividad_de_la_exaltacion_de_la_santa_cruz_u_orqu_phista,
+    "festividad_virgen_de_la_inmaculada_concepcion" to R.drawable.festividad_virgen_de_la_inmaculada_concepcion,
+    "roscasiri_fiesta_del_pan" to R.drawable.roscasiri_fiesta_del_pan,
+    "festividad_senor_de_la_exaltacion_de_moho" to R.drawable.festividad_senor_de_la_exaltacion_de_moho,
+    "feria_de_alasitas_y_la_fiesta_de_las_cruces" to R.drawable.feria_de_alasitas_y_la_fiesta_de_las_cruces,
+    "festividad_del_senor_de_pacaypampa" to R.drawable.festividad_del_senor_de_pacaypampa,
+    "festividad_de_san_francisco_de_borja_tata_pancho" to R.drawable.festividad_de_san_francisco_de_borja_tata_pancho,
 )
 
 // "Isla Taquile" -> "isla_taquile" (clave_desde_nombre de modelos.py)
